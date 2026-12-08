@@ -47,13 +47,13 @@ Each `Shepherd Node` produces:
 
 The data-tool allows to plot parts of the ivsample-recording ⇾ [CLI-Interface ⇾ Plot IVSamples](https://github.com/nes-lab/shepherd-tools#cli-interface>). Multiplots for several recordings are supported, as well as prior downsampling.
 
-There is a basic implementation of a [viewer based on DPG](https://github.com/orgua/shepherd-v2-planning/blob/main/scratch/shepherd_dataview/viewer.py>). It is limited to one recording, only IVSamples and is not optimized at all. So recordings >60s are challenging because there is no downsampling depending on the zoom-levels.
+There is a basic implementation of a [viewer based on DPG](https://github.com/orgua/shepherd-v2-planning/blob/main/scratch/shepherd_dataview/viewer.py). It is limited to one recording, only IVSamples and is not optimized at all. So recordings >60s are challenging because there is no downsampling depending on the zoom-levels.
 
 The Saleae Logic tool has an [open api](https://support.saleae.com/extensions/api-documentation) and (open?) file format, but does only support GPIO- and voltage-traces. Shepherd features also current-traces or derived power-traces.
 The software is a defacto standard for ease of use and minimal design.
 It is fast, responsive and allows filtering and has protocol-decoders included.
 
-Tests with timeseries-databases were done. TimescaleDB and InfluxDB are both too slow to handle the live data of 30 nodes of the testbed. So currently the database-idea was put on hold for a pure file-based approach. But the viewer is not live, so it could be a viable option. Beside that
+Tests with timeseries-databases were done. TimescaleDB and InfluxDB are both too slow to handle the live data of 30 nodes of the testbed ([prototypes and results here](https://github.com/nes-lab/shepherd-webapi/tree/main/playground/db_benchmarks)). So currently the database-idea was put on hold for a pure file-based approach. But the viewer is not live, so it could be a viable option. Beside that
 sqlite is file-based and really fast.
 
 ## Goals
